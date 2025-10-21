@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
 import { useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
+import { Link } from "react-router";
 
 interface AuthPageProps {
   mode: "login" | "register";
@@ -38,7 +40,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
       return;
     }
 
-    // Submit form data
+    // Submit form data (replace with real API call)
     console.log({ email, name, password, terms, captchaValue });
     alert(`${isLogin ? "Login" : "Register"} submitted!`);
   };
@@ -105,7 +107,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
           {/* Google reCAPTCHA */}
           <div className="pt-2">
             <ReCAPTCHA
-              sitekey="6LdOS_IrAAAAAFQiWpI-x911MYoJmH3zIMzZsxyj"
+              sitekey="YOUR_SITE_KEY_HERE"
               onChange={(value) => setCaptchaValue(value)}
             />
           </div>
@@ -114,6 +116,28 @@ export default function AuthPage({ mode }: AuthPageProps) {
             {isLogin ? "Login" : "Register"}
           </Button>
         </form>
+
+        {/* Switch between Login / Register */}
+        <div className="text-center mt-4 text-sm text-gray-500">
+          {isLogin ? (
+            <p>
+              Don't have an account?{" "}
+              <Link
+                to="/auth/register"
+                className="text-blue-500 hover:underline"
+              >
+                Register
+              </Link>
+            </p>
+          ) : (
+            <p>
+              Already have an account?{" "}
+              <Link to="/auth/login" className="text-blue-500 hover:underline">
+                Login
+              </Link>
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

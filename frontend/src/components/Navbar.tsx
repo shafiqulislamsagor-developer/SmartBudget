@@ -12,6 +12,7 @@ export function Navbar() {
     { name: "Home", path: "/" },
     { name: "Summary", path: "/summary" },
     { name: "Goals", path: "/goals" },
+    { name: "Login", path: "/auth/login" },
   ];
 
   return (

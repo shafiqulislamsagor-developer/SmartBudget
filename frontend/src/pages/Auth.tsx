@@ -107,7 +107,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
           {/* Google reCAPTCHA */}
           <div className="pt-2">
             <ReCAPTCHA
-              sitekey="YOUR_SITE_KEY_HERE"
+              sitekey="6LdOS_IrAAAAAKsq6ghKZHm6_-NZDmAnYC4pRmqj"
               onChange={(value) => setCaptchaValue(value)}
             />
           </div>

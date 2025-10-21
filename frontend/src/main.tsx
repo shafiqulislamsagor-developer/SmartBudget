@@ -35,14 +35,12 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/auth/:mode",
-    element: (
-      <AuthPage
-        mode={
-          window.location.pathname.includes("register") ? "register" : "login"
-        }
-      />
-    ),
+    path: "/auth/login",
+    element: <AuthPage mode={"login"} />,
+  },
+  {
+    path: "/auth/register",
+    element: <AuthPage mode={"register"} />,
   },
 ]);
 

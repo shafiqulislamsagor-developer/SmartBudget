@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import { useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
 import { Link } from "react-router";
 
 interface AuthPageProps {
@@ -20,15 +19,15 @@ export default function AuthPage({ mode }: AuthPageProps) {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [terms, setTerms] = useState(false);
-  const [captchaValue, setCaptchaValue] = useState<string | null>(null);
+  // const [captchaValue, setCaptchaValue] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!captchaValue) {
-      alert("Please complete the reCAPTCHA!");
-      return;
-    }
+    // if (!captchaValue) {
+    //   alert("Please complete the reCAPTCHA!");
+    //   return;
+    // }
 
     if (!email || !password || (!isLogin && !name)) {
       alert("Please fill all required fields!");
@@ -41,7 +40,7 @@ export default function AuthPage({ mode }: AuthPageProps) {
     }
 
     // Submit form data (replace with real API call)
-    console.log({ email, name, password, terms, captchaValue });
+    console.log({ email, name, password, terms });
     alert(`${isLogin ? "Login" : "Register"} submitted!`);
   };
 
@@ -104,13 +103,13 @@ export default function AuthPage({ mode }: AuthPageProps) {
             </div>
           )}
 
-          {/* Google reCAPTCHA */}
+          {/* Google reCAPTCHA
           <div className="pt-2">
             <ReCAPTCHA
               sitekey="6LdOS_IrAAAAAKsq6ghKZHm6_-NZDmAnYC4pRmqj"
               onChange={(value) => setCaptchaValue(value)}
             />
-          </div>
+          </div> */}
 
           <Button type="submit" className="w-full mt-4">
             {isLogin ? "Login" : "Register"}

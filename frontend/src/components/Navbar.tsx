@@ -19,7 +19,7 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur">
       <div className="max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3">
         <Link to="/" className="text-xl font-semibold text-primary">
-          💸 BudgetBuddy
+          💸 SmartBudget
         </Link>
 
         {/* Desktop Links */}

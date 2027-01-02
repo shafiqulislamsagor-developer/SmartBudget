@@ -40,7 +40,6 @@ export default function AuthPage({ mode }: AuthPageProps) {
     }
 
     // Submit form data (replace with real API call)
-    console.log({ email, name, password, terms });
     alert(`${isLogin ? "Login" : "Register"} submitted!`);
   };
 
